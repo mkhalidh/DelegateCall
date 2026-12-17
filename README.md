@@ -36,6 +36,17 @@ We will:
 - Ethereum Smart Contracts
 - Low-Level Delegatecall (`delegatecall()`)
 
+## 3.1 Project Structure
+
+Each contract is in its own file:
+
+| File | Contract | Role |
+|---|---|---|
+| [`ContractB.sol`](ContractB.sol) | `ContractB` | Logic (implementation) contract with `updateValue()` |
+| [`ContractA.sol`](ContractA.sol) | `ContractA` | Caller contract that runs ContractB's code with `delegatecall()` |
+
+`ContractA.sol` does **not** import `ContractB.sol`. ContractA only needs ContractB's **deployed address** (passed to its constructor) and the function signature `"updateValue(uint256)"`. The two contracts are compiled and deployed independently, just like a real proxy and its implementation.
+
 ## 4. Smart Contract Explanation
 
 ### 4.1 Contract B
@@ -107,17 +118,17 @@ Contract B's code uses Contract A's first three storage slots when executed thro
 ## 5. Deployment in Remix IDE
 
 1. Open Remix IDE.
-2. Create a file named `DelegateCall.sol`.
-3. Paste the Solidity code.
-4. Open Solidity Compiler.
-5. Select compiler version `0.8.20` or a compatible version.
-6. Compile the contract.
+2. Create two files: `ContractB.sol` and `ContractA.sol`.
+3. Paste the code from this repo into each file.
+4. Open Solidity Compiler and select compiler version `0.8.20` or a compatible version.
+5. Open `ContractB.sol` and click **Compile ContractB.sol**.
+6. Open `ContractA.sol` and click **Compile ContractA.sol**.
 7. Open Deploy & Run Transactions.
 8. Select `Remix VM`.
-9. Deploy Contract B first.
+9. Select `ContractB - ContractB.sol` in the contract dropdown and click **Deploy** (Contract B first).
 10. Copy Contract B's deployed address.
-11. Select Contract A from the contract dropdown.
-12. Paste Contract B's address into the constructor.
+11. Select `ContractA - ContractA.sol` in the contract dropdown.
+12. Paste Contract B's address into the constructor field.
 13. Click Deploy.
 
 Both contracts are now deployed.
